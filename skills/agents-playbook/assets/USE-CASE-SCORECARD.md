@@ -19,7 +19,7 @@ Is the whole process deterministic once the rules are written down? **Yes / No**
 
 ## 3. Checkpoint 1: agent-shaped?
 
-Score 0 = no, 1 = partly, 2 = yes.
+Score 0 = no, 1 = partly, 2 = yes. Each total: 7 or more is high, 6 or less is low. A 0 on Definability or Error tolerance is a red flag: not agent-shaped yet.
 
 | Technical fit | Score | Reason |
 | --- | --- | --- |
@@ -40,6 +40,8 @@ Score 0 = no, 1 = partly, 2 = yes.
 | **Commercial total (/10)** | | |
 
 **Quadrant:** Highest priority build / Prove the tech case / Prove the business case / Deprioritize
+**Red flags (any 0):** 
+**Checkpoint 1 answer:** Yes / Yes, with a proof first (what proof, by when) / No
 **Watch-outs for this quadrant:** 
 
 ## 4. Checkpoint 2: ready to build?

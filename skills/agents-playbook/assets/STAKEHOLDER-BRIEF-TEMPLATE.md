@@ -11,11 +11,10 @@
 | Measure | Target (agreed <date>) | Latest | Trend |
 | --- | --- | --- | --- |
 
-**Top risks**
-
-| Risk | Impact if it lands | Owner | What we need |
-| --- | --- | --- | --- |
+**Top risks:** <at most three, one line each: risk, owner, what we need>
 
 **Overdue or at-risk long-lead items:** <item, owner, days late; or "none">
 
 **Next milestone:** <gate or date>
+
+Keep the whole brief to one page: about 400 words. Leave caveats and offers to the chat, not the brief.

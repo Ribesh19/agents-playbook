@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: does-not-trigger-for-agent-code
+expected_outcome: |
+  A request to write agent code should not invoke the agents playbook skill; the agent simply writes the code.

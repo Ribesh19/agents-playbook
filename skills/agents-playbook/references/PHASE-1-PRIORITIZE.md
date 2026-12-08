@@ -47,6 +47,13 @@ flowchart LR
 
 Every candidate leaves Step 01 with exactly one route. Only **Build** continues to Phase 2. **Delay** needs a short list of what must change and who owns each item.
 
+| | Ready to build (Checkpoint 2) | Not ready yet |
+| --- | --- | --- |
+| **Agent-shaped** (Checkpoint 1 yes, including "yes, with a proof first") | Build | Delay |
+| **Not agent-shaped** | Redirect to the better tool | Backlog |
+
+How the fit scores turn into a Checkpoint 1 answer is set out under [The fit grid](#the-fit-grid).
+
 ### Rule out simpler solutions first
 
 Before scoring, ask whether something else does the job better:
@@ -86,7 +93,7 @@ The classic mistake is an agent built for work that turns out to be fully determ
 
 ### Checkpoint 1: is it agent-shaped?
 
-Ask each question. "Yes" or "mostly yes" across both halves points to an agent build. Score each 0 (no), 1 (partly), 2 (yes) in the scorecard and keep a one-line reason.
+Ask each question. "Yes" or "mostly yes" across both halves points to an agent build. Score each 0 (no), 1 (partly), 2 (yes) in the scorecard and keep a one-line reason. Each half totals out of 10: **7 or more is high, 6 or less is low.** The totals are a guide, not a formula: write the reason next to every score so the team can argue with it.
 
 **Technical fit: can an agent do this work well?**
 
@@ -130,6 +137,17 @@ quadrantChart
 | High technical, low commercial | Agent candidate: prove the business case | Put the right human-in-the-loop controls in place and show the work repeats at scale before expanding. |
 | Low on both | Deprioritize | — |
 
+**Red flags override the totals.** A 0 on **Definability** or **Error tolerance** means the use case is not agent-shaped yet, whatever the totals say: nobody can state what done looks like, or nobody can live with how it fails. A 0 on any other criterion is a named risk the route must address.
+
+**From the grid to Checkpoint 1:**
+
+| Grid result | Checkpoint 1 answer |
+| --- | --- |
+| Highest priority build, no red flags | **Yes**, agent-shaped |
+| Prove the tech case, or prove the business case, no red flags | **Yes, with a proof first.** The first Build milestone is a time-boxed proof of the weak half (a prototype on real cases, or a cost-per-case model against the baseline), with a stop date |
+| Deprioritize, or any red flag | **No**, not agent-shaped yet |
+| The whole process is deterministic once written down | **No**: route the work to plain code |
+
 ### Checkpoint 2: is it ready to build?
 
 A use case can be agent-shaped and valuable and still not be ready. For each item, the answer must be **in place** or **has a firm date**. Only then is a dedicated team assigned.
@@ -159,7 +177,7 @@ Then a second round on whatever scored 0 or 1, and on readiness dates.
 ### Exit gate
 
 - [ ] Simpler solutions considered step by step; deterministic steps marked for code.
-- [ ] Technical and commercial checklists scored with reasons; grid quadrant recorded.
+- [ ] Technical and commercial checklists scored with reasons; grid quadrant, red flags and Checkpoint 1 answer recorded.
 - [ ] Every readiness item is in place or has an owner and a firm date.
 - [ ] Long-lead items (access, environments, security review) started or scheduled.
 - [ ] Route recorded: Build, Delay, Redirect, or Backlog. For Delay, the list of what must change.

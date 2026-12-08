@@ -1,5 +1,7 @@
 # Enterprise controls overlay
 
+> This overlay is this skill's own addition. It is not part of the source article.
+
 Apply this overlay in regulated or high-risk settings: financial services, insurance, healthcare, public sector, or any agent that touches customers' money, rights, safety or personal data. It adds checks to the existing steps; it does not replace the organization's own policies, legal advice or regulatory obligations. Ask which frameworks apply to them and use their terms.
 
 ## Contents

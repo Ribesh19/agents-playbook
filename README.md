@@ -89,7 +89,7 @@ cp -r skills/agents-playbook .claude/skills/
 
 1. Zip the skill folder so `agents-playbook/` is the top-level folder in the zip:
    ```bash
-   cd skills && zip -r agents-playbook.zip agents-playbook -x "agents-playbook/evals/*"
+   cd skills && zip -r agents-playbook.zip agents-playbook
    ```
 2. In Claude, open **Settings → Capabilities → Skills** (named Customize → Skills in some versions), choose **Upload skill**, and select the zip.
 3. Make sure code execution / file creation is enabled, since skills need it.
@@ -99,9 +99,11 @@ In a chat-only surface the skill keeps `PLAYBOOK.md` in the conversation and pri
 </details>
 
 <details>
-<summary><strong>Codex CLI and the ChatGPT desktop app</strong></summary>
+<summary><strong>Codex CLI, the ChatGPT desktop app and ChatGPT on the web</strong></summary>
 
-Codex and ChatGPT read skills from `.agents/skills` folders:
+Where it works: a skill folder works in Codex (CLI, IDE extension, and Codex in the ChatGPT desktop app). ChatGPT on the web and on mobile only loads skills that come inside a plugin from the ChatGPT plugin directory, and this skill is not listed there yet.
+
+Codex reads skill folders from `.agents/skills`:
 
 ```bash
 # personal, every repo
@@ -174,18 +176,36 @@ skills/agents-playbook/
 │   ├── GO-LIVE-DECISION-RECORD.md
 │   ├── ROLLOUT-AND-OPERATIONS-TEMPLATE.md
 │   └── STAKEHOLDER-BRIEF-TEMPLATE.md
-└── evals/                           # test cases for the skill itself
+
+evals/agents-playbook/               # test cases for the skill (kept outside the skill folder, so they never ship with it)
 ```
 
 The article's diagrams are recreated as Mermaid diagrams inside the phase files (the build loop, the prioritization checkpoints, deterministic vs. high-judgment work, the fit grid, the acceptance-bar comparison, the hillclimb loop), so any agent can read them as text.
 
 ## Testing the skill
 
-`skills/agents-playbook/evals/` holds four test cases in the layout read by `claude plugin eval`: routing deterministic work away from an agent, starting a fresh playbook, auditing a project that joins mid-flight, and a quick verdict on a regulated banking use case. Each case was run with and without the skill (one run each, December 2026). On the first three cases the skill passed 12 of 12 checks and the baseline 7 of 12. On the regulated case both passed all four checks; the skill added structure (scored fit, readiness table, conditional route) and caught one gap the baseline missed. To rerun them:
+[`evals/agents-playbook/`](evals/agents-playbook/) holds seven test cases for `claude plugin eval`. Each runs with the skill and without it (a plain model, same prompt), three times per arm. Graders mix model-judged checks, file checks, a format check and a check that the skill fired (or, for the last case, that it didn't).
+
+Results for v1.1.0 (December 2026, Claude Code, default models; mean score per arm):
+
+| Case | What it checks | With skill | Without |
+| --- | --- | --- | --- |
+| starts-playbook-for-claims-agent | Creates `PLAYBOOK.md` with a long-lead tracker, starts at Step 01, asks one question round with recommendations | 1.00 | 0.00 |
+| implicit-trigger-go-live-readiness | Fires without being named; asks for an agreed bar, one decision owner, shadow mode, a held-out set, ops readiness | 1.00 | 0.00 |
+| stakeholder-brief-for-steering | One-page brief that leads with the decision needed and the overdue items | 1.00 | 0.50 |
+| resumes-mid-flight-prototype | Gate audit: 13-gate table, first unmet gate, a realistic reframe of the deadline | 1.00 | 0.72 |
+| regulated-quick-verdict | Verdict first, compact format, human checkpoints, prompt injection, early governance | 0.89 | 0.61 |
+| routes-deterministic-work-away | Routes the 2% match rule to code, scores fit out of 10, names a route | 0.87 | 0.60 |
+| does-not-trigger-for-agent-code | Stays out of the way when asked to write agent code | 1.00 | 1.00 |
+| **Mean** | | **0.97** | **0.49** |
+
+With the skill, a first reply took about 45 seconds on average, against 36 without, mostly from reading one phase file and a template. To rerun from the repo root:
 
 ```bash
-cd skills/agents-playbook && claude plugin eval . --allow-tools Write,Edit,Bash
+claude plugin eval . --allow-tools Write Edit Bash
 ```
+
+On Linux, the eval sandbox needs `bubblewrap` and `socat` installed.
 
 ## Design notes
 
@@ -194,6 +214,6 @@ cd skills/agents-playbook && claude plugin eval . --allow-tools Write,Edit,Bash
 
 ## Credits and license
 
-Process content adapted from Anthropic's article *How Anthropic's engineers turn ideas into AI agents* by Abby Sticha and Anthropic's FDE team. This is an independent community project, not affiliated with or endorsed by Anthropic or OpenAI.
+The process this skill follows (the five phases, 13 steps and their checklists) is summarized from Anthropic's article [*How Anthropic's engineers turn ideas into AI agents*](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) by Abby Sticha and Anthropic's FDE team. That material remains Anthropic's; read the article for the full context. This is an independent community project, not affiliated with or endorsed by Anthropic or OpenAI.
 
-Skill text and templates: [MIT](LICENSE).
+The [MIT license](LICENSE) covers this project's own work: the facilitation rules, the four modes, gates and waivers, fit scoring, templates, enterprise controls overlay, hand-offs, worked example, evals and README. It does not grant any rights in the article.

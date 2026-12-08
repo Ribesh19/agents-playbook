@@ -30,7 +30,7 @@ A mid-size manufacturer's accounts payable team handles about 4,000 supplier inv
 
 So the "AP agent" becomes a narrower use case: **investigate failed matches and draft the resolution for a clerk.** Matching itself is routed to **Redirect**.
 
-**Checkpoint 1 (exceptions agent).** Technical 8/10: multi-system (ERP, receiving, supplier email), judgment on partial deliveries and price changes, an exceptions SOP exists, output is a checkable resolution memo; "done" is definable. Commercial 6/10: about 12 clerk-minutes per exception, high volume, errors are caught by the clerk's approval (a compensating control), durable. Quadrant: highest priority build, borderline commercial.
+**Checkpoint 1 (exceptions agent).** Technical 8/10: multi-system (ERP, receiving, supplier email), judgment on partial deliveries and price changes, an exceptions SOP exists, output is a checkable resolution memo; "done" is definable. Commercial 7/10: about 12 clerk-minutes per exception, high volume, errors are caught by the clerk's approval (a compensating control), durable; durability scored 1 because invoice-capture vendors are adding exception handling. Both halves are 7 or more and no criterion scored 0, so the quadrant is highest priority build. Commercial sits right on the line, so Step 02's baseline must confirm the minutes saved.
 
 **Checkpoint 2.** ERP read API ✅; test environment 📅 (four weeks); SOP ✅ but two years old; live data snapshots 📅 (needs data-owner approval); business DRI ✅ (AP manager); SMEs 📅 (two senior clerks, four hours a week, from next month); internal audit review ❌ not started.
 
@@ -61,7 +61,7 @@ Targets were set as a starting point, adjusted once after the first experiments 
 
 **Step 06, prototype.** Built from the SOP and ARD in a week; the clerks' reaction to the demo surfaced two missing exception causes.
 
-**Step 07, evals.** Golden dataset v1: a snapshot of every exception in one month (850 cases), served through mock MCP servers with production's shape. 150 cases held out. Graders: code checks for amounts and payee; a model grader against a clerk-written rubric for the reasoning, with clerks reviewing 10% of the model grades. Missed critical errors weighted ten times a false alarm.
+**Step 07, evals.** Golden dataset v1: a snapshot of every exception in three months (about 2,600 cases), served through mock MCP servers with production's shape. 600 cases held out, sampled so that Tier 1 (payment amount or payee) has 300 of them: enough to tell a 98% agent from a 95% one, which 150 mixed cases could not. Graders: code checks for amounts and payee; a model grader against a clerk-written rubric for the reasoning, with clerks reviewing 10% of the model grades. Missed critical errors weighted ten times a false alarm.
 
 **Step 08, hillclimb.** Budget and stop rule set first: eight full rounds or two rounds without gain.
 
@@ -72,7 +72,8 @@ Targets were set as a starting point, adjusted once after the first experiments 
 | v2 | 81% | Wrong tool for freight lines | Rewrote the freight tool description |
 | v3 | 79% | Unit-of-measure conversions | Regressed on price changes; reverted part of the change |
 | v4 | 91% | Unit-of-measure, done properly | Held-out set: 89% |
-| v5 | Tier 1 98.4%, Tier 2 92% | Price-change rationale | Six labels corrected (policy had changed); held-out 97.9% / 91% |
+| v5 | Tier 1 98.4%, Tier 2 92% | Price-change rationale | Six labels corrected (policy had changed); held-out 96.7% / 91%: Tier 1 below the bar, so not promoted |
+| v6 | Tier 1 98.6%, Tier 2 92% | Supplier credit notes netted twice | Held-out 98.3% / 90.5%: both tiers meet the bar |
 
 **Step 09, production.** Servers and runtime promoted, tools repointed at production with a dedicated agent identity, memo panel added to the clerk queue, smoke test passed on one live exception.
 
@@ -96,3 +97,4 @@ Evidence laid against each criterion; no critical errors in shadow mode. Operati
 - Starting the test environment, data approval and audit review on day one.
 - A single go-live owner named in Step 05, and a bar locked before shadow mode.
 - Fixing the most common failure cluster each round, and correcting the ground truth when the policy had changed.
+- Holding v5 back when the held-out set missed the Tier 1 bar, even though the golden dataset passed.

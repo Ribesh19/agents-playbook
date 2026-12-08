@@ -9,7 +9,7 @@
     {
       "name": "agents-playbook",
       "source": "./",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Guide an AI agent from idea to production, phase by phase.",
       "category": "productivity",
       "keywords": ["agents", "playbook", "evals", "process"]

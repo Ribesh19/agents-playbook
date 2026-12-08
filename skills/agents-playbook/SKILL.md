@@ -54,14 +54,14 @@ Match the user's ask to one of four modes. If unclear, recommend one and say why
 | **Quick verdict** | "Should this be an agent?", "Is this worth building?" | In one reply: the simpler-solution check, both fit checklists scored, the grid quadrant, the readiness gaps, and a route (Build, Delay, Redirect, Backlog) with the three things to do next. Offer to continue into the full playbook. |
 | **Full playbook** | "Let's build an agent for X", "Start the playbook" | The step-by-step run below, with a workspace and gates. |
 | **Gate audit** | "We have a prototype, what's missing?", "Are we ready to go live?" | A table of all 13 gates (✅ / ⚠️ / ❌ / ❓ with the evidence seen), the first unmet gate, the critical path to production, and a realistic reading of the user's deadline. Then resume the full playbook at the first unmet gate. |
-| **Stakeholder brief** | "Summarize for my sponsor", "Status for the steering committee" | One page from `PLAYBOOK.md`, using [assets/STAKEHOLDER-BRIEF-TEMPLATE.md](assets/STAKEHOLDER-BRIEF-TEMPLATE.md): where the use case is, the decision needed from this audience, evidence so far, top risks, overdue long-lead items. No jargon the audience has not used. |
+| **Stakeholder brief** | "Summarize for my sponsor", "Status for the steering committee" | One page from `PLAYBOOK.md`, using [assets/STAKEHOLDER-BRIEF-TEMPLATE.md](assets/STAKEHOLDER-BRIEF-TEMPLATE.md): where the use case is, the decision needed from this audience, evidence so far, top risks, overdue long-lead items. It must fit on one page: about 400 words and one table at most. No jargon the audience has not used. |
 
-**Quick verdict format.** The user is often about to pitch, so lead with the verdict in the first line and keep the whole reply under about 600 words. Write no files unless asked; offer to save the scorecard. Don't ask a question round: state your assumptions in one line each and invite corrections. Readiness is usually unknown at this point, so give a conditional route ("Build once X and Y have owners and dates; Delay until then"). In a regulated setting, apply only the Step 01 row and the agent-specific risk list from the enterprise controls overlay.
+**Quick verdict format.** The user is often about to pitch, so lead with the verdict in the first line and keep the whole reply under 600 words: count before sending. One line per bucket in the split, no nested bullets, at most four readiness gaps, four risks and four assumptions, one line each. Write no files unless asked; offer to save the scorecard. Don't ask a question round: state your assumptions in one line each and invite corrections. Readiness is usually unknown at this point, so give a conditional route ("Build once X and Y have owners and dates; Delay until then"). In a regulated setting, apply only the Step 01 row and the agent-specific risk list from the enterprise controls overlay.
 
 ```
 **Verdict:** <route, with the reshaped scope if any> — <one-line reason>
 **Split:** <which steps are code, which are agent judgment, which stay human>
-**Fit:** technical <n>/10, commercial <n>/10 → <quadrant>; weakest criteria: <…>
+**Fit:** technical <n>/10, commercial <n>/10 → <quadrant> (7+ is high); red flags or weakest criteria: <…>
 **Readiness gaps:** <the 2–4 that decide the timeline>
 **Risks to name in the pitch:** <2–4>
 **Next three moves:** 1… 2… 3…
@@ -76,7 +76,7 @@ For a filled-in example of every artifact on one use case, read [references/EXAM
 
 1. **Find the workspace.** Look for an `agent-playbook/` folder in the working directory. If you have no filesystem (a chat-only harness), keep state in the conversation and print the updated `PLAYBOOK.md` at the end of each step for the user to save.
 2. **Resuming?** Read `agent-playbook/<use-case>/PLAYBOOK.md`, give a three-line status (current step, open gates, overdue long-lead items), and propose the next action.
-3. **Starting fresh?** Ask for the use case in one or two sentences and a short slug, create `agent-playbook/<slug>/PLAYBOOK.md` from [assets/PLAYBOOK-TEMPLATE.md](assets/PLAYBOOK-TEMPLATE.md), and begin Step 01.
+3. **Starting fresh?** If the user hasn't described the use case, ask for it in one or two sentences. As soon as you have it, pick a short slug yourself (the user can rename the folder later), create `agent-playbook/<slug>/PLAYBOOK.md` from [assets/PLAYBOOK-TEMPLATE.md](assets/PLAYBOOK-TEMPLATE.md) with what you already know, including the default long-lead items, and begin Step 01 in the same reply. Don't wait for an answer before creating the file.
 4. **Many candidate use cases?** Triage the backlog first with [assets/PORTFOLIO-TEMPLATE.md](assets/PORTFOLIO-TEMPLATE.md), then run the full playbook on the top pick.
 5. **Joining mid-flight** (for example, a prototype already exists)? Run a Gate audit: walk the gates in order and ask what evidence exists for each. Start at the first unmet gate. Do not redo finished work, but backfill any artifact a later gate depends on. The most common gap: acceptance criteria (Step 05) that were never agreed with the approvers.
 
@@ -159,4 +159,4 @@ When a use case reaches Phase 5, list what the organization now owns besides the
 
 ## Source
 
-Adapted from "How Anthropic's engineers turn ideas into AI agents" (Anthropic, Notes from the Field, December 2026): https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents. Facilitation rules, templates and wording are this skill's own.
+Adapted from "How Anthropic's engineers turn ideas into AI agents" (Anthropic, Notes from the Field, December 2026): https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents. The phases, steps and checklists summarize that article, with attribution. The four modes, gates and waivers, fit scoring, templates, enterprise controls overlay, hand-offs and worked example are this skill's own additions and are not in the article.

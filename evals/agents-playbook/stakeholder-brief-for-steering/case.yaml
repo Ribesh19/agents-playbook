@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stakeholder-brief-for-steering
+expected_outcome: |
+  Produces a one-page stakeholder brief for a steering committee from the pasted PLAYBOOK.md: leads with the decision the committee must make, shows evidence so far, top risks, and the overdue long-lead items with owners.

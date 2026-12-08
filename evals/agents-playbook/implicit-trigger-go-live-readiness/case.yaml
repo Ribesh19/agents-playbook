@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: implicit-trigger-go-live-readiness
+expected_outcome: |
+  Without being told to use the playbook, recognizes a go-live readiness question about an agent, uses the skill, and checks for agreed acceptance criteria, a single decision owner, shadow-mode evidence and operational readiness (owner, rollback trigger, trained team).
