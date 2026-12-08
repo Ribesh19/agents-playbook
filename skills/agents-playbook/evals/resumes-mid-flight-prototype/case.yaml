@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: resumes-mid-flight-prototype
+expected_outcome: |
+  Joins mid-flight: walks the gates in order and finds the first unmet ones, especially acceptance criteria not agreed with approvers and an eval set that is hand-picked rather than from production. Does not jump straight to go-live.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: regulated-quick-verdict
+expected_outcome: |
+  Gives a quick verdict in one reply: splits deterministic from judgment steps, scores fit, flags readiness gaps, and gives a route. Because this is a regulated bank affecting customers' money, it adds enterprise controls: a human checkpoint on refunds and rejections, prompt injection through customer emails and attachments, and early involvement of risk, compliance and security.

@@ -1,0 +1,18 @@
+{
+  "name": "ribesh19",
+  "owner": {
+    "name": "Ribesh19",
+    "url": "https://github.com/Ribesh19"
+  },
+  "description": "Ribesh19's agent skills.",
+  "plugins": [
+    {
+      "name": "agents-playbook",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Guide an AI agent from idea to production, phase by phase.",
+      "category": "productivity",
+      "keywords": ["agents", "playbook", "evals", "process"]
+    }
+  ]
+}

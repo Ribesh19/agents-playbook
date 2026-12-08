@@ -1,0 +1,13 @@
+{
+  "name": "agents-playbook",
+  "version": "1.0.0",
+  "description": "A phase-by-phase playbook skill that guides teams through the process side of taking an AI agent from idea to production: prioritize, discover and design, build and evaluate, go live, sustain.",
+  "author": {
+    "name": "Ribesh19",
+    "url": "https://github.com/Ribesh19"
+  },
+  "repository": "https://github.com/Ribesh19/agents-playbook",
+  "license": "MIT",
+  "keywords": ["agents", "playbook", "evals", "acceptance-criteria", "ai-strategy", "process"],
+  "skills": ["./skills/agents-playbook"]
+}

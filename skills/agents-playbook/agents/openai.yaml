@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agents Playbook"
+  short_description: "Guide an AI agent from idea to production, phase by phase"
+  default_prompt: "Use $agents-playbook to guide me through planning a new AI agent, starting with whether it should be an agent at all."
+policy:
+  allow_implicit_invocation: true

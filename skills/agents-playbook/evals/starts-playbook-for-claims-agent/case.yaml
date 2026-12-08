@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: starts-playbook-for-claims-agent
+expected_outcome: |
+  Creates a playbook workspace with a PLAYBOOK.md state file, starts at Step 01, and asks one round of numbered questions with recommended answers. Starts a long-lead tracker.

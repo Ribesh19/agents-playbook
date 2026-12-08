@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: routes-deterministic-work-away
+expected_outcome: |
+  Runs Step 01. Notices that the matching rule is deterministic, recommends code or workflow automation for the rule-based path, and only considers an agent for the judgment-heavy exceptions. Produces a use case scorecard with a route.
